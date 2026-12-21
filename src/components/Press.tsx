@@ -1,25 +1,24 @@
-"use client";
-
 /* SVG wordmarks rendered in currentColor so they inherit opacity transitions */
 
 function LogoGeorgiaTech() {
   return (
     <svg
-      viewBox="0 0 220 64"
+      viewBox="0 0 236 64"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       aria-label="Georgia Tech ISyE"
-      style={{ width: "260px", height: "auto" }}
+      style={{ width: "280px", height: "auto" }}
     >
       {/* GT block mark */}
       <rect width="42" height="42" rx="2" fill="currentColor" />
       <text
-        x="8"
-        y="30"
+        x="21"
+        y="29"
+        textAnchor="middle"
         fontFamily="Georgia, serif"
         fontWeight="700"
-        fontSize="26"
-        fill="white"
+        fontSize="21"
+        style={{ fill: "var(--logo-knock)" }}
       >
         GT
       </text>
@@ -51,9 +50,8 @@ function LogoGeorgiaTech() {
         fontFamily="Arial, Helvetica, sans-serif"
         fontWeight="400"
         fontSize="8.5"
-        letterSpacing="1"
+        letterSpacing="0.6"
         fill="currentColor"
-        opacity="0.6"
       >
         INDUSTRIAL &amp; SYSTEMS ENGINEERING
       </text>
@@ -79,7 +77,7 @@ function LogoPRNewswire() {
         fontFamily="Arial, Helvetica, sans-serif"
         fontWeight="800"
         fontSize="17"
-        fill="white"
+        style={{ fill: "var(--logo-knock)" }}
       >
         PR
       </text>
@@ -92,7 +90,6 @@ function LogoPRNewswire() {
         fontSize="9"
         letterSpacing="2"
         fill="currentColor"
-        opacity="0.5"
       >
         CISION
       </text>
@@ -143,7 +140,6 @@ function LogoJohnGalt() {
         fontSize="11"
         letterSpacing="3"
         fill="currentColor"
-        opacity="0.6"
       >
         SOLUTIONS
       </text>
@@ -159,75 +155,21 @@ const logos = [
 
 export default function Press() {
   return (
-    <section
-      id="press"
-      style={{
-        backgroundColor: "#EAE7E2",
-        padding: "72px 40px 80px",
-      }}
-    >
-      <div style={{ maxWidth: "1100px", margin: "0 auto" }}>
-        {/* "As featured in" heading — matches Jaclyn's press_0 style */}
-        <p
-          style={{
-            fontFamily: "var(--font-mayfest), Georgia, serif",
-            fontStyle: "italic",
-            fontSize: "22px",
-            fontWeight: 400,
-            color: "#303030",
-            letterSpacing: "0.03em",
-            lineHeight: 1.6,
-            marginBottom: "48px",
-            textAlign: "center",
-          }}
-        >
-          As featured in
-        </p>
+    <section id="press" className="press">
+      <div className="wrap">
+        <div className="card press-card">
+          <p className="eyebrow">As featured in</p>
 
-        {/* Logo row */}
-        <div
-          className="press-logos"
-          style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            gap: "40px",
-            flexWrap: "wrap",
-          }}
-        >
-          {logos.map((logo) => (
-            <div
-              key={logo.label}
-              style={{
-                color: "rgba(48,48,48,0.45)",
-                transition: "color 0.25s ease",
-                display: "flex",
-                alignItems: "center",
-              }}
-              onMouseEnter={(e) =>
-                ((e.currentTarget as HTMLDivElement).style.color =
-                  "rgba(48,48,48,0.85)")
-              }
-              onMouseLeave={(e) =>
-                ((e.currentTarget as HTMLDivElement).style.color =
-                  "rgba(48,48,48,0.45)")
-              }
-            >
-              {logo.component}
-            </div>
-          ))}
+          {/* Logo row */}
+          <div className="press-logos">
+            {logos.map((logo) => (
+              <div key={logo.label} className="press-logo">
+                {logo.component}
+              </div>
+            ))}
+          </div>
         </div>
       </div>
-
-      <style>{`
-        @media (max-width: 768px) {
-          .press-logos {
-            gap: 48px !important;
-            flex-direction: column;
-            align-items: center;
-          }
-        }
-      `}</style>
     </section>
   );
 }

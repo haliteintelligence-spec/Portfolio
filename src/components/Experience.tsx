@@ -78,164 +78,47 @@ const jobs: Job[] = [
   },
 ];
 
+function Chevron() {
+  return (
+    <svg width="12" height="12" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+      <path
+        d="M1.5 3.5L5 7L8.5 3.5"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 function Card({ job }: { job: Job }) {
   const [open, setOpen] = useState(false);
 
   return (
-    <div
-      style={{
-        backgroundColor: "#FFFFFF",
-        borderRadius: "4px",
-        border: "1px solid rgba(48,48,48,0.1)",
-        width: "100%",
-        overflow: "hidden",
-      }}
-    >
-      <button
-        onClick={() => setOpen((o) => !o)}
-        style={{
-          width: "100%",
-          background: "none",
-          border: "none",
-          cursor: "pointer",
-          padding: "22px 24px",
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "flex-start",
-          gap: "12px",
-          textAlign: "left",
-        }}
-        aria-expanded={open}
-      >
+    <div className="card job-card">
+      <button className="job-head" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
         <div style={{ flex: 1, minWidth: 0 }}>
-          <div
-            style={{
-              fontFamily: "var(--font-mayfest), Georgia, serif",
-              fontWeight: 400,
-              color: "#303030",
-              fontSize: "1.05rem",
-              letterSpacing: "0.01em",
-              marginBottom: "4px",
-            }}
-          >
-            {job.company}
-          </div>
-          <div
-            style={{
-              fontFamily: "var(--font-quattrocento), sans-serif",
-              color: "#827E79",
-              fontSize: "12px",
-              fontWeight: 400,
-              letterSpacing: "0.1em",
-              textTransform: "uppercase",
-              marginBottom: "8px",
-            }}
-          >
-            {job.role}
-          </div>
-          <div style={{ display: "flex", gap: "8px", alignItems: "center", flexWrap: "wrap" }}>
-            {job.tag && (
-              <span
-                style={{
-                  fontFamily: "var(--font-questrial), sans-serif",
-                  backgroundColor: "#EAE7E2",
-                  color: "#303030",
-                  padding: "2px 10px",
-                  borderRadius: "2px",
-                  fontSize: "9px",
-                  fontWeight: 400,
-                  letterSpacing: "0.2em",
-                  textTransform: "uppercase",
-                }}
-              >
-                {job.tag}
-              </span>
-            )}
-            <span
-              style={{
-                fontFamily: "var(--font-questrial), sans-serif",
-                color: "#827E79",
-                fontSize: "10px",
-                letterSpacing: "0.1em",
-              }}
-            >
+          <h3>{job.company}</h3>
+          <div className="job-role">{job.role}</div>
+          <div className="job-meta">
+            {job.tag && <span className="chip">{job.tag}</span>}
+            <span className="job-when">
               {job.period} · {job.location}
             </span>
           </div>
         </div>
 
-        <div
-          style={{
-            flexShrink: 0,
-            width: "26px",
-            height: "26px",
-            borderRadius: "50%",
-            backgroundColor: open ? "#303030" : "transparent",
-            border: `1px solid ${open ? "#303030" : "rgba(48,48,48,0.2)"}`,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            transition: "background-color 0.2s, border-color 0.2s",
-            marginTop: "2px",
-          }}
-        >
-          <svg
-            width="10"
-            height="10"
-            viewBox="0 0 10 10"
-            fill="none"
-            style={{
-              transition: "transform 0.3s ease",
-              transform: open ? "rotate(180deg)" : "rotate(0deg)",
-            }}
-          >
-            <path
-              d="M1.5 3.5L5 7L8.5 3.5"
-              stroke={open ? "#FFFFFF" : "#303030"}
-              strokeWidth="1.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
+        <div className={`icon-circle${open ? " is-open" : ""}`}>
+          <Chevron />
         </div>
       </button>
 
-      <div
-        style={{
-          maxHeight: open ? "600px" : "0",
-          overflow: "hidden",
-          transition: "max-height 0.35s ease",
-        }}
-      >
-        <div style={{ borderTop: "1px solid #EAE7E2", padding: "16px 24px 22px" }}>
-          <ul style={{ margin: 0, padding: 0, listStyle: "none" }}>
+      <div className="job-detail" style={{ maxHeight: open ? "600px" : "0" }}>
+        <div className="job-detail-inner">
+          <ul>
             {job.highlights.map((h, j) => (
-              <li
-                key={j}
-                style={{
-                  position: "relative",
-                  color: "#303030",
-                  fontSize: "13px",
-                  fontWeight: 300,
-                  lineHeight: 1.7,
-                  letterSpacing: "0.02em",
-                  marginBottom: j < job.highlights.length - 1 ? "6px" : 0,
-                  paddingLeft: "16px",
-                }}
-              >
-                <span
-                  style={{
-                    position: "absolute",
-                    left: "2px",
-                    top: "9px",
-                    width: "3px",
-                    height: "3px",
-                    borderRadius: "50%",
-                    backgroundColor: "#827E79",
-                  }}
-                />
-                {h}
-              </li>
+              <li key={j}>{h}</li>
             ))}
           </ul>
         </div>
@@ -245,170 +128,48 @@ function Card({ job }: { job: Job }) {
 }
 
 function Dot({ current }: { current?: boolean }) {
-  return (
-    <div
-      style={{
-        width: "14px",
-        height: "14px",
-        borderRadius: "50%",
-        backgroundColor: current ? "#827E79" : "#303030",
-        border: "3px solid #EAE7E2",
-        boxShadow: current
-          ? "0 0 0 2px #827E79"
-          : "0 0 0 1px rgba(48,48,48,0.25)",
-        flexShrink: 0,
-        zIndex: 1,
-        position: "relative",
-      }}
-    />
-  );
+  return <div className={`timeline-dot${current ? " is-current" : ""}`} />;
 }
 
 export default function Experience() {
   const [sectionOpen, setSectionOpen] = useState(false);
 
   return (
-    <section
-      id="experience"
-      className="experience-section"
-      style={{
-        backgroundColor: "#EAE7E2",
-        padding: "100px 24px",
-      }}
-    >
-      <div style={{ maxWidth: "1100px", margin: "0 auto" }}>
+    <section id="experience" className="section">
+      <div className="wrap">
         {/* Header — clickable toggle */}
         <button
+          className="exp-toggle"
           onClick={() => setSectionOpen((o) => !o)}
           aria-expanded={sectionOpen}
-          style={{
-            width: "100%",
-            background: "none",
-            border: "none",
-            cursor: "pointer",
-            padding: 0,
-            textAlign: "left",
-            display: "flex",
-            alignItems: "flex-end",
-            justifyContent: "space-between",
-            gap: "24px",
-            marginBottom: sectionOpen ? "64px" : "0",
-            transition: "margin-bottom 0.35s ease",
-          }}
+          style={{ marginBottom: sectionOpen ? "48px" : "0" }}
         >
-          <div>
-            <span
-              style={{
-                fontFamily: "var(--font-questrial), sans-serif",
-                color: "#827E79",
-                fontSize: "10px",
-                fontWeight: 400,
-                letterSpacing: "0.3em",
-                textTransform: "uppercase",
-                display: "block",
-                marginBottom: "16px",
-              }}
-            >
-              Experience
-            </span>
-            <h2
-              style={{
-                fontFamily: "var(--font-mayfest), Georgia, serif",
-                fontSize: "clamp(2.2rem, 4.5vw, 3.8rem)",
-                fontWeight: 400,
-                color: "#303030",
-                lineHeight: 1.1,
-                letterSpacing: "0.01em",
-                margin: 0,
-              }}
-            >
-              Career Journey
-            </h2>
+          <div style={{ minWidth: 0 }}>
+            <span className="eyebrow">Experience</span>
+            <h2 className="heading heading-lg">Career Journey</h2>
           </div>
 
           {/* Toggle chevron */}
-          <div
-            style={{
-              flexShrink: 0,
-              width: "36px",
-              height: "36px",
-              borderRadius: "50%",
-              backgroundColor: sectionOpen ? "#303030" : "transparent",
-              border: `1px solid ${sectionOpen ? "#303030" : "rgba(48,48,48,0.3)"}`,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              transition: "background-color 0.25s, border-color 0.25s",
-              marginBottom: "6px",
-            }}
-          >
-            <svg
-              width="12"
-              height="12"
-              viewBox="0 0 10 10"
-              fill="none"
-              style={{
-                transition: "transform 0.35s ease",
-                transform: sectionOpen ? "rotate(180deg)" : "rotate(0deg)",
-              }}
-            >
-              <path
-                d="M1.5 3.5L5 7L8.5 3.5"
-                stroke={sectionOpen ? "#FFFFFF" : "#303030"}
-                strokeWidth="1.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
+          <div className={`icon-circle${sectionOpen ? " is-open" : ""}`}>
+            <Chevron />
           </div>
         </button>
 
         {/* Collapsible timeline */}
-        <div
-          style={{
-            maxHeight: sectionOpen ? "4000px" : "0",
-            overflow: "hidden",
-            transition: "max-height 0.5s ease",
-          }}
-        >
-          <div style={{ position: "relative" }} className="timeline-root">
-            <div
-              className="timeline-line"
-              style={{
-                position: "absolute",
-                left: "50%",
-                transform: "translateX(-50%)",
-                top: "8px",
-                bottom: "8px",
-                width: "1px",
-                background: "linear-gradient(to bottom, #303030, rgba(48,48,48,0.1))",
-                zIndex: 0,
-              }}
-            />
+        <div className="exp-body" style={{ maxHeight: sectionOpen ? "4000px" : "0" }}>
+          <div className="timeline-root">
+            <div className="timeline-line" />
 
-            <div style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
+            <div className="timeline-rows">
               {jobs.map((job, i) => {
                 const isLeft = i % 2 === 0;
                 return (
-                  <div
-                    key={`${job.company}-${i}`}
-                    style={{
-                      display: "grid",
-                      gridTemplateColumns: "1fr 48px 1fr",
-                      alignItems: "start",
-                      position: "relative",
-                    }}
-                    className="timeline-row"
-                  >
-                    <div style={{ paddingRight: "24px" }}>
-                      {isLeft && <Card job={job} />}
-                    </div>
-                    <div style={{ display: "flex", justifyContent: "center", paddingTop: "18px", zIndex: 1 }}>
+                  <div key={`${job.company}-${i}`} className="timeline-row">
+                    <div>{isLeft && <Card job={job} />}</div>
+                    <div>
                       <Dot current={job.current} />
                     </div>
-                    <div style={{ paddingLeft: "24px" }}>
-                      {!isLeft && <Card job={job} />}
-                    </div>
+                    <div>{!isLeft && <Card job={job} />}</div>
                   </div>
                 );
               })}
@@ -416,18 +177,6 @@ export default function Experience() {
           </div>
         </div>
       </div>
-
-      <style>{`
-        @media (max-width: 768px) {
-          .timeline-line { display: none !important; }
-          .timeline-row {
-            grid-template-columns: 1fr !important;
-          }
-          .timeline-row > div:nth-child(2) { display: none !important; }
-          .timeline-row > div:nth-child(3) { padding-left: 0 !important; }
-          .timeline-row > div:nth-child(1) { padding-right: 0 !important; }
-        }
-      `}</style>
     </section>
   );
 }
